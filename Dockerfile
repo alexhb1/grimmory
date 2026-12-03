@@ -31,7 +31,7 @@ COPY backend/gradlew backend/gradlew.bat backend/build.gradle.kts backend/settin
 COPY backend/gradle ./gradle
 RUN chmod +x ./gradlew
 
-RUN ./gradlew --no-daemon downloadDependencies
+RUN TARGETARCH=${TARGETARCH} ./gradlew --no-daemon downloadProductionDependencies
 
 COPY LICENSE NOTICE /workspace/
 COPY backend/ ./

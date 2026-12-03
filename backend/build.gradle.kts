@@ -323,8 +323,11 @@ tasks.register("buildOpenApiArtifacts") {
     dependsOn(tasks.named("bootJar"), tasks.named("exportOpenApi"))
 }
 
-tasks.register("downloadDependencies") {
+tasks.register("downloadProductionDependencies") {
     doLast {
-        configurations.filter { it.isCanBeResolved }.forEach { it.files }
+        listOf("annotationProcessor", "compileClasspath", "productionRuntimeClasspath", "runtimeClasspath")
+            .mapNotNull { configurations.findByName(it) }
+            .filter { it.isCanBeResolved }
+            .forEach { it.files }
     }
 }
