@@ -45,6 +45,10 @@ jobs:
             **/settings.gradle*
             **/gradle/wrapper/gradle-wrapper.properties
 
+      - name: Download Backend Dependencies
+        working-directory: backend
+        run: ./gradlew --no-daemon downloadDependencies
+
       - name: Execute Backend Unit Tests
         id: backend_tests
         run: |
@@ -112,6 +116,10 @@ jobs:
             **/gradle.lockfile
             **/settings.gradle*
             **/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Download Backend Dependencies
+        working-directory: backend
+        run: ./gradlew --no-daemon downloadDependencies
 
       - name: Execute Database Tests
         id: database_tests

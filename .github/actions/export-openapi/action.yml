@@ -35,6 +35,11 @@ runs:
           **/settings.gradle*
           **/gradle/wrapper/gradle-wrapper.properties
 
+    - name: Download Backend Dependencies
+      shell: bash
+      working-directory: backend
+      run: ./gradlew --no-daemon downloadDependencies
+
     - name: Export OpenAPI JSON
       shell: bash
       env:
