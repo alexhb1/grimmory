@@ -322,3 +322,12 @@ tasks.register("buildOpenApiArtifacts") {
     description = "Build the backend jar and export build/openapi/grimmory-openapi.json from the openapi-export profile."
     dependsOn(tasks.named("bootJar"), tasks.named("exportOpenApi"))
 }
+
+tasks.register("downloadProductionDependencies") {
+    doLast {
+        listOf("annotationProcessor", "compileClasspath", "productionRuntimeClasspath", "runtimeClasspath")
+            .mapNotNull { configurations.findByName(it) }
+            .filter { it.isCanBeResolved }
+            .forEach { it.files }
+    }
+}
