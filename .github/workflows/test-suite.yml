@@ -38,12 +38,11 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-          cache: gradle
-          cache-dependency-path: |
-            **/*.gradle*
-            **/gradle.lockfile
-            **/settings.gradle*
-            **/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Set Up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-home-cache-excludes: caches/build-cache-1
 
       - name: Execute Backend Unit Tests
         id: backend_tests
@@ -106,12 +105,11 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-          cache: gradle
-          cache-dependency-path: |
-            **/*.gradle*
-            **/gradle.lockfile
-            **/settings.gradle*
-            **/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Set Up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-home-cache-excludes: caches/build-cache-1
 
       - name: Execute Database Tests
         id: database_tests
