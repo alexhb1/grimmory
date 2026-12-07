@@ -83,6 +83,4 @@ jobs:
           build-args: |
             APP_VERSION=${{ env.preview_tag }}
             APP_REVISION=${{ env.commit_sha }}
-          cache-from: |
-            type=gha,scope=image-shared
-            type=registry,ref=ghcr.io/${{ github.repository }}:buildcache
+          cache-from: type=registry,ref=ghcr.io/${{ github.repository }}:buildcache
