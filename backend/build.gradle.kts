@@ -325,9 +325,7 @@ tasks.register("buildOpenApiArtifacts") {
 
 tasks.register("downloadProductionDependencies") {
     doLast {
-        listOf("annotationProcessor", "compileClasspath", "productionRuntimeClasspath", "runtimeClasspath")
-            .mapNotNull { configurations.findByName(it) }
-            .filter { it.isCanBeResolved }
-            .forEach { it.files }
+        listOf("annotationProcessor", "compileClasspath", "runtimeClasspath")
+            .forEach { configurations[it].files }
     }
 }
