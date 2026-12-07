@@ -326,8 +326,6 @@ tasks.register("buildOpenApiArtifacts") {
 tasks.register("downloadDependencies") {
     group = "build"
     description = "Download production Gradle dependencies into the local cache."
-    doLast {
-        listOf("annotationProcessor", "compileClasspath", "runtimeClasspath")
-            .forEach { configurations[it].files }
-    }
+    val classpaths = files(configurations.annotationProcessor, configurations.compileClasspath, configurations.runtimeClasspath)
+    doLast { classpaths.files }
 }
