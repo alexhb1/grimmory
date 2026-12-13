@@ -4765,8 +4765,6 @@
     },
     "rail": {
       "searchValues": "Search…",
-      "searchFields": "Title, author, genre…",
-      "searchAuthors": "Name or ASIN…",
       "clearSearch": "Clear search",
       "searchScope": {
         "allBooks": "Search All Books",
