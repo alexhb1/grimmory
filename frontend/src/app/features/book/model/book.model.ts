@@ -1,5 +1,7 @@
 import {Shelf} from './shelf.model';
 import {CbxBackgroundColor, CbxFitMode, CbxPageSpread, CbxPageSplitOption, CbxPageViewMode, CbxScrollMode, NewPdfReaderSetting} from '../../settings/user-management/user.service';
+import type {MetadataClearFlags} from '../../../shared/metadata/metadata-fields';
+import type {BookDetailComicMetadata} from '../data/book-response.models';
 
 export const BOOK_TYPES = ['PDF', 'EPUB', 'CBX', 'FB2', 'MOBI', 'AZW3', 'AUDIOBOOK'] as const;
 export type BookType = typeof BOOK_TYPES[number];
@@ -120,39 +122,7 @@ export interface AudiobookMetadata {
   abridgedLocked?: boolean;
 }
 
-export interface ComicMetadata {
-  issueNumber?: string;
-  volumeName?: string;
-  volumeNumber?: number;
-  storyArc?: string;
-  storyArcNumber?: number;
-  alternateSeries?: string;
-  alternateIssue?: string;
-  pencillers?: string[];
-  inkers?: string[];
-  colorists?: string[];
-  letterers?: string[];
-  coverArtists?: string[];
-  editors?: string[];
-  imprint?: string;
-  format?: string;
-  blackAndWhite?: boolean;
-  manga?: boolean;
-  readingDirection?: string;
-  characters?: string[];
-  teams?: string[];
-  locations?: string[];
-  webLink?: string;
-  notes?: string;
-  issueNumberLocked?: boolean;
-  volumeNameLocked?: boolean;
-  volumeNumberLocked?: boolean;
-  storyArcLocked?: boolean;
-  creatorsLocked?: boolean;
-  charactersLocked?: boolean;
-  teamsLocked?: boolean;
-  locationsLocked?: boolean;
-}
+export type ComicMetadata = BookDetailComicMetadata;
 
 export interface BookMetadata {
   bookId: number;
@@ -265,57 +235,6 @@ export interface BookMetadata {
   allMetadataLocked?: boolean;
 
   [key: string]: unknown;
-}
-
-export interface MetadataClearFlags {
-  title?: boolean;
-  subtitle?: boolean;
-  publisher?: boolean;
-  publishedDate?: boolean;
-  description?: boolean;
-  seriesName?: boolean;
-  seriesNumber?: boolean;
-  seriesTotal?: boolean;
-  isbn13?: boolean;
-  isbn10?: boolean;
-  openlibraryId?: boolean;
-  asin?: boolean;
-  goodreadsId?: boolean;
-  comicvineId?: boolean;
-  hardcoverId?: boolean;
-  hardcoverBookId?: boolean;
-  googleId?: boolean;
-  pageCount?: boolean;
-  language?: boolean;
-  amazonRating?: boolean;
-  amazonReviewCount?: boolean;
-  goodreadsRating?: boolean;
-  goodreadsReviewCount?: boolean;
-  hardcoverRating?: boolean;
-  hardcoverReviewCount?: boolean;
-  lubimyczytacId?: boolean;
-  lubimyczytacRating?: boolean;
-  ranobedbId?: boolean;
-  ranobedbRating?: boolean;
-  audibleId?: boolean;
-  audibleRating?: boolean;
-  audibleReviewCount?: boolean;
-  applebooksId?: boolean;
-  applebooksRating?: boolean;
-  applebooksReviewCount?: boolean;
-  doubanId?: boolean;
-  doubanRating?: boolean;
-  doubanReviewCount?: boolean;
-  narrator?: boolean;
-  abridged?: boolean;
-  authors?: boolean;
-  categories?: boolean;
-  moods?: boolean;
-  tags?: boolean;
-  cover?: boolean;
-  audiobookCover?: boolean;
-  ageRating?: boolean;
-  contentRating?: boolean;
 }
 
 export interface MetadataUpdateWrapper {
