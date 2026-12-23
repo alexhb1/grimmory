@@ -1,0 +1,102 @@
+@let metadataField = field();
+@switch (metadataField.kind) {
+  @case ('list') {
+    <app-author-input
+      [value]="names()"
+      (valueChange)="value.set($event)"
+      [disabled]="disabled()"
+      [inputId]="inputId()"
+      [size]="size()" />
+  }
+  @case ('set') {
+    <p-autoComplete
+      [(ngModel)]="value"
+      [ngModelOptions]="{standalone: true}"
+      [disabled]="disabled()"
+      [inputId]="inputId()"
+      [size]="size()"
+      fluid
+      multiple
+      [appFacetSuggestions]="metadataField.facet"
+      [forceSelection]="false"
+      [showClear]="true"
+      (mousedown)="keepFocus($event)"
+      (keydown.enter)="$event.preventDefault(); addTyped($event)"
+      (onBlur)="addTyped($event)" />
+  }
+  @case ('text') {
+    <textarea
+      pTextarea
+      fluid
+      rows="6"
+      [(ngModel)]="value"
+      [ngModelOptions]="{standalone: true}"
+      [disabled]="disabled()"
+      [attr.id]="inputId()"
+      [class.p-textarea-sm]="size() === 'small'"></textarea>
+  }
+  @case ('date') {
+    <p-datepicker
+      [(ngModel)]="value"
+      [ngModelOptions]="{standalone: true}"
+      [disabled]="disabled()"
+      [inputId]="inputId()"
+      [size]="size()"
+      fluid
+      dataType="string"
+      dateFormat="yy-mm-dd"
+      [keepInvalid]="true"
+      appendTo="body" />
+  }
+  @case ('enum')
+  @case ('boolean') {
+    <p-select
+      [(ngModel)]="value"
+      [ngModelOptions]="{standalone: true}"
+      [disabled]="disabled()"
+      [inputId]="inputId()"
+      [size]="size()"
+      fluid
+      [options]="options()"
+      optionLabel="label"
+      optionValue="value"
+      [placeholder]="disabled() ? '' : ('metadata.editor.selectPlaceholder' | transloco)"
+      [showClear]="metadataField.kind === 'enum'"
+      appendTo="body" />
+  }
+  @case ('number') {
+    <input
+      type="number"
+      step="any"
+      pInputText
+      fluid
+      [(ngModel)]="value"
+      [ngModelOptions]="{standalone: true}"
+      [disabled]="disabled()"
+      [attr.id]="inputId()"
+      [pSize]="size()" />
+  }
+  @case ('string') {
+    @if (metadataField.facet) {
+      <p-autoComplete
+        [(ngModel)]="value"
+        [ngModelOptions]="{standalone: true}"
+        [disabled]="disabled()"
+        [inputId]="inputId()"
+        [size]="size()"
+        fluid
+        [appFacetSuggestions]="metadataField.facet"
+        [forceSelection]="false" />
+    } @else {
+      <input
+        pInputText
+        fluid
+        [(ngModel)]="value"
+        [ngModelOptions]="{standalone: true}"
+        [disabled]="disabled()"
+        [attr.id]="inputId()"
+        [pSize]="size()" />
+    }
+  }
+  @default never(metadataField);
+}

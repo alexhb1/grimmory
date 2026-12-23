@@ -1,0 +1,36 @@
+:host {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+
+  > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  ::ng-deep {
+    .p-disabled .p-chip-remove-icon {
+      display: none;
+    }
+
+    .p-chip-label {
+      font-size: 12px;
+    }
+
+    .p-autocomplete-input-chip {
+      width: 1.75rem;
+    }
+
+    .p-autocomplete-clearable ul {
+      padding-inline-end: 1.75rem !important;
+    }
+
+    .p-autocomplete-clearable .p-autocomplete-clear-icon {
+      right: 0;
+      margin-top: -0.875rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      padding: 0.4375rem;
+    }
+  }
+}

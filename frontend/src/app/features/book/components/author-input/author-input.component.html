@@ -1,0 +1,39 @@
+<div
+  class="author-chips-container"
+  [class.disabled]="disabled()"
+  cdkDropList
+  cdkDropListOrientation="mixed"
+  [cdkDropListDisabled]="disabled()"
+  (cdkDropListDropped)="reorder($event)"
+  (mousedown)="keepFocus($event)">
+  @for (author of value(); track $index) {
+    <span class="author-chip" cdkDrag>
+      @if ($first) { <span class="main-author-badge">m</span> }
+      {{ author }}
+      @if (!disabled()) {
+        <i
+          class="pi pi-times author-chip-remove"
+          role="button"
+          tabindex="0"
+          (click)="remove($index)"
+          (keydown.enter)="remove($index)"></i>
+      }
+    </span>
+  }
+  @if (!disabled()) {
+    <p-autoComplete
+      class="author-add-input"
+      [(ngModel)]="draft"
+      [ngModelOptions]="{standalone: true}"
+      [inputId]="inputId()"
+      appFacetSuggestions="author"
+      [size]="size()"
+      [forceSelection]="false"
+      [dropdown]="false"
+      (keydown.enter)="$event.preventDefault(); addDraft()"
+      (onBlur)="addDraft()"
+      (onSelect)="addSuggestion($event.value)"
+      placeholder="Add author..."
+    />
+  }
+</div>
